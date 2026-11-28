@@ -26,7 +26,7 @@ flowchart LR
   V -->|"/more-projects"| REDIR["308 redirect to bookchaowalit.com"]
   HOME -.->|"errors only, if DSN set"| SENTRY["Sentry (request, user, breadcrumbs, extra, URL queries removed; error text otherwise sent)"]
   PUSH["push or PR to main"] --> CI["GitHub CI: lint, typecheck, tests 93% gate, build, security scan (no deploy job)"]
-  PUSH -.->|"separate path"| VDEP["Vercel deploy: CLI, Git link points to old repo [ต้องยืนยัน]"]
+  PUSH -.->|"separate path"| VDEP["Vercel deploy: Vercel Git link deploys push to main (verified 2026-11-28)"]
 ```
 
 Sources: `lib/mcp-servers.ts`, `lib/mcp-hub.ts`, `lib/cors.ts`, `app/api/mcp/route.ts`, `app/page.tsx`, `app/mcp/[id]/page.tsx`, `components/mcp-views.tsx`, `next.config.ts`, `lib/sentry.ts`, `.github/workflows/ci.yml`, `README.md`, `PRODUCT.md`
@@ -37,7 +37,7 @@ Sources: `lib/mcp-servers.ts`, `lib/mcp-hub.ts`, `lib/cors.ts`, `app/api/mcp/rou
 - route เริ่มดึงจาก URL ที่ประกาศในทะเบียน แต่ `fetch` ตาม redirect ตามค่าเริ่มต้นและไม่ตรวจปลายทางซ้ำ จึงปลายทางหลัง redirect ไม่ถูกควบคุมโดยทะเบียน; route ตอบ JSON-RPC error ส่วนใหญ่ด้วย HTTP 200 (เฉพาะ parse error และ invalid request เป็น 400)
 - hub ตรวจเฉพาะ prefix ชื่อ server (`resolveTool`) และ hub tool ที่ไม่รู้จัก; tool ของ server อื่นถูกส่งต่อแม้ไม่อยู่ใน `tools/list` ให้ upstream ตัดสิน และ tool ที่ลงทะเบียนไว้ไม่ถูกตรวจเทียบกับ server จริง
 - proxy ไม่ตรวจ `jsonrpc`/`id` ของ upstream: รับ JSON ที่มี `error` truthy หรือ HTTP ok ที่มี `result`
-- ไม่มี workflow deploy ใน repo; ตาม PRODUCT.md (2026-10-23) deploy ด้วย Vercel CLI และ Git link ชี้ repo เก่า [ต้องยืนยัน] สถานะวันนี้
+- ไม่มี workflow deploy ใน repo; Vercel Git link ของโปรเจกต์ `bookchaowalit-mcplist-frontend` deploy push ไป `main` (ตรวจผ่าน Vercel API 2026-11-28); production รันตรงกับ `main` HEAD bb67e01 (deploy ผ่าน Vercel Git, ตรวจ 2026-11-28)
 - `NEXT_PUBLIC_SENTRY_DSN` บน production: [ต้องยืนยัน]; เมื่อเปิด Sentry `beforeSend` (`lib/sentry.ts`) ลบ request, user, breadcrumbs, extra, contexts นอก platform, ตัด query/hash และลบ frame vars แต่ไม่ได้กรองข้อมูลอื่นในข้อความ error
 
 ## To-Be (จาก PRODUCT.md §Live URL and deploy state)
@@ -55,10 +55,9 @@ Sources: `PRODUCT.md` (owner action D9)
 
 | ID | As-Is → To-Be | Status | Owner | Evidence |
 |---|---|---|---|---|
-| G1 | deploy ด้วย CLI และ Git link ชี้ repo เก่า (live ไม่มีการแก้ MCP route และ Sentry) → เชื่อม Vercel Git กับ `devtools-mcplist-web` | decide | owner | `PRODUCT.md` owner action D9 [ต้องยืนยัน] สถานะปัจจุบัน |
+| G1 | deploy ด้วย CLI และ Git link ชี้ repo เก่า (live ไม่มีการแก้ MCP route และ Sentry) → เชื่อม Vercel Git กับ `devtools-mcplist-web` | done | owner | `PRODUCT.md` owner action D9; Vercel API 2026-11-28: project `bookchaowalit-mcplist-frontend` Git link → `bookchaowalit-website/devtools-mcplist-web`, production branch `main` |
 | G2 | ไม่มี uptime/health check ของ server ที่ลงทะเบียน → owner ตัดสินว่าต้องการหรือไม่ (ไม่มี To-Be เขียนไว้) | decide | owner | `PRODUCT.md` §What does not work |
 
 ## Open questions
 
-- Vercel Git link ของโปรเจกต์ `bookchaowalit-mcplist-frontend` ยังชี้ repo เก่าอยู่หรือไม่
 - `NEXT_PUBLIC_SENTRY_DSN` ตั้งบน production หรือไม่
