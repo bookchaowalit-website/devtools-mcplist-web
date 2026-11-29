@@ -32,3 +32,14 @@ describe("social card", () => {
     expect(metadata.twitter).not.toHaveProperty("description");
   });
 });
+
+describe("server page share card", () => {
+  it("shares the server's own title and text with the image card", async () => {
+    const { generateMetadata } = await import("../app/mcp/[id]/page");
+    const { MCP_SERVERS } = await import("../lib/mcp-servers");
+    const server = MCP_SERVERS[0];
+    const meta = await generateMetadata({ params: Promise.resolve({ id: server.id }) });
+    expect(meta.openGraph).toMatchObject({ title: server.name, images: [{ url: "/og.png", width: 1200, height: 630 }] });
+    expect(meta.twitter).toMatchObject({ card: "summary_large_image", title: server.name, images: [{ url: "/og.png" }] });
+  });
+});
