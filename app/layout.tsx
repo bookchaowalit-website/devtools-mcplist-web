@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { SITE } from "@/components/mcp-views";
 import "./globals.css";
+import { socialCard } from "../lib/social-card";
 
 // The font variables sit on <html>: the Reader shell tokens live on :root and read them from there.
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 const description = "A curated directory of Model Context Protocol (MCP) servers: what each one does, its tools and their input schemas.";
+
+const SOCIAL_CARD = socialCard(SITE);
 
 export const metadata: Metadata = {
   title: { default: "MCP List | Bookchaowalit", template: "%s | MCP List" },
@@ -16,7 +19,8 @@ export const metadata: Metadata = {
   authors: [{ name: "Bookchaowalit", url: "https://bookchaowalit.com" }],
   metadataBase: new URL(SITE),
   alternates: { canonical: "/" },
-  openGraph: { type: "website", title: "MCP List | Bookchaowalit", description, siteName: "Bookchaowalit" },
+  openGraph: { type: "website", title: "MCP List | Bookchaowalit", description, siteName: "Bookchaowalit", ...SOCIAL_CARD.openGraph },
+  twitter: SOCIAL_CARD.twitter,
   robots: { index: true, follow: true },
 };
 
