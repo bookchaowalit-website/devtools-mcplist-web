@@ -26,7 +26,7 @@ flowchart LR
   V -->|"/more-projects"| REDIR["308 redirect to bookchaowalit.com"]
   HOME -.->|"errors only, if DSN set"| SENTRY["Sentry (request, user, breadcrumbs, extra, URL queries removed; error text otherwise sent)"]
   PUSH["push or PR to main"] --> CI["GitHub CI: lint, typecheck, tests 93% gate, build, security scan (no deploy job)"]
-  PUSH -.->|"separate path"| VDEP["Vercel deploy: Vercel Git link deploys push to main (verified 2026-11-28)"]
+  PUSH -.->|"separate path"| VDEP["Vercel deploy: Vercel Git link builds each push to main, production updates when the build succeeds (verified 2026-11-28)"]
 ```
 
 Sources: `lib/mcp-servers.ts`, `lib/mcp-hub.ts`, `lib/cors.ts`, `app/api/mcp/route.ts`, `app/page.tsx`, `app/mcp/[id]/page.tsx`, `components/mcp-views.tsx`, `next.config.ts`, `lib/sentry.ts`, `.github/workflows/ci.yml`, `README.md`, `PRODUCT.md`
