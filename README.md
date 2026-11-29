@@ -4,7 +4,7 @@ A browsable directory of the 23 Model Context Protocol servers in this portfolio
 `lib/mcp-servers.ts`: search it by name, description or tag, filter by one of the first seven tags, and open a detail
 page with each server's notes and declared tools. `/api/mcp` is a small JSON-RPC endpoint over the same list.
 
-Live: https://mcplist.bookchaowalit.com (deployed by Vercel CLI; it can lag `main`, see `PRODUCT.md`).
+Live: https://mcplist.bookchaowalit.com (deployed by Vercel Git on push to `main`, see `PRODUCT.md`).
 
 ## What it does not do
 

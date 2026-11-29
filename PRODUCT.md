@@ -35,10 +35,9 @@ A developer or AI builder who wants to see which tools each of these servers dec
 ## Live URL and deploy state
 
 - Live: https://mcplist.bookchaowalit.com (HTTP 200 on 2026-10-23).
-- The Vercel project `bookchaowalit-mcplist-frontend` is deployed only by CLI. The last production deployment is the
-  CVE patch (2026-10-23 12:14 ICT, CLI, commit e5fc996). Its Git link names the old repository
-  `bookchaowalit/bookchaowalit-mcplist-frontend`, so a push to `main` does not deploy: the live site lacks this
-  pass's MCP route fixes and Sentry until the owner reconnects Vercel Git to this repository (owner action D9).
+- The Vercel project `bookchaowalit-mcplist-frontend` is Git-linked to this repository with production branch `main`,
+  so a push to `main` starts a production deploy (production updates once the build succeeds) (verified 2026-11-28 via the Vercel API). On that date production was main HEAD bb67e01,
+  deployed via Vercel Git. CI and the Vercel deploy run separately.
 - `NEXT_PUBLIC_SENTRY_DSN` is set on the Vercel project (Sentry project `devtools-mcplist-web`, org `personal-yu0`).
 
 ## Boundaries
