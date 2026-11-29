@@ -375,7 +375,7 @@ The blog features a unique ASCII/terminal-inspired design with ASCII headers, mo
   {
     id: 'mcpdocs',
     name: 'MCP Documentation Hub',
-    url: 'https://bookchaowalit-mcpdocs-frontend.vercel.app',
+    url: 'https://mcpdocs.bookchaowalit.com',
     description: 'Complete documentation for the Model Context Protocol',
     longDescription: `Comprehensive documentation hub for the Model Context Protocol (MCP). Includes protocol specifications, code examples, integration guides, and best practices.
 
@@ -445,7 +445,7 @@ The blog features a unique ASCII/terminal-inspired design with ASCII headers, mo
   {
     id: 'github',
     name: 'GitHub Showcase',
-    url: 'https://bookchaowalit-github-frontend.vercel.app',
+    url: 'https://github.bookchaowalit.com',
     description: 'GitHub activity, repositories, and contributions showcase',
     longDescription: `A showcase of GitHub activity including repositories, commits, programming languages, and pull requests. Uses the GitHub API to fetch real-time data.
 
@@ -557,7 +557,7 @@ The blog features a unique ASCII/terminal-inspired design with ASCII headers, mo
   {
     id: 'reading',
     name: 'Reading List',
-    url: 'https://bookchaowalit-reading-frontend.vercel.app',
+    url: 'https://reading.bookchaowalit.com',
     description: 'Curated list of articles, books, and resources',
     longDescription: `A personal reading list and bookmark collection. Features articles, books, and resources organized by category.
 
@@ -613,7 +613,7 @@ The blog features a unique ASCII/terminal-inspired design with ASCII headers, mo
   {
     id: 'projects-showcase',
     name: 'Projects Showcase',
-    url: 'https://bookchaowalit-projects-showcase-fro.vercel.app',
+    url: 'https://projects-showcase.bookchaowalit.com',
     description: 'Detailed showcase of personal and side projects',
     longDescription: `A detailed portfolio of projects with tech stacks, screenshots, and descriptions. Features advanced filtering and search.
 
@@ -667,7 +667,7 @@ The blog features a unique ASCII/terminal-inspired design with ASCII headers, mo
   {
     id: 'learn',
     name: 'Learning Resources',
-    url: 'https://bookchaowalit-learn-frontend.vercel.app',
+    url: 'https://learn.bookchaowalit.com',
     description: 'Tutorials, guides, and learning paths',
     longDescription: `A collection of tutorials and learning paths. Organized by difficulty and topic.
 
@@ -721,7 +721,7 @@ The blog features a unique ASCII/terminal-inspired design with ASCII headers, mo
   {
     id: 'design',
     name: 'Design Portfolio',
-    url: 'https://bookchaowalit-design-frontend.vercel.app',
+    url: 'https://design.bookchaowalit.com',
     description: 'UI/UX design portfolio and case studies',
     longDescription: `A showcase of design work including web, mobile, logos, and illustrations. Features case studies and design tools.
 
@@ -775,7 +775,7 @@ The blog features a unique ASCII/terminal-inspired design with ASCII headers, mo
   {
     id: 'talks',
     name: 'Talks & Presentations',
-    url: 'https://bookchaowalit-talks-frontend.vercel.app',
+    url: 'https://talks.bookchaowalit.com',
     description: 'Conference talks and presentations archive',
     longDescription: `An archive of talks, presentations, and workshops. Includes slides and recordings.
 
@@ -829,7 +829,7 @@ The blog features a unique ASCII/terminal-inspired design with ASCII headers, mo
   {
     id: 'certs',
     name: 'Certifications',
-    url: 'https://bookchaowalit-certs-frontend.vercel.app',
+    url: 'https://certs.bookchaowalit.com',
     description: 'Professional certifications and achievements',
     longDescription: `A showcase of certifications, awards, and professional achievements. Features verification links.
 
@@ -885,7 +885,7 @@ The blog features a unique ASCII/terminal-inspired design with ASCII headers, mo
   {
     id: 'lab',
     name: 'Lab Experiments',
-    url: 'https://bookchaowalit-lab-frontend.vercel.app',
+    url: 'https://lab.bookchaowalit.com',
     description: 'Experimental projects and proof-of-concepts',
     longDescription: `A collection of experiments, demos, and proof-of-concepts. Features live demos and source code links.
 
@@ -941,7 +941,7 @@ The blog features a unique ASCII/terminal-inspired design with ASCII headers, mo
   {
     id: 'newsletter',
     name: 'Newsletter Archive',
-    url: 'https://bookchaowalit-newsletter-frontend.vercel.app',
+    url: 'https://newsletter.bookchaowalit.com',
     description: 'Newsletter and blog post archive',
     longDescription: `An archive of newsletter issues and blog posts. Features search and tagging.
 
@@ -997,7 +997,7 @@ The blog features a unique ASCII/terminal-inspired design with ASCII headers, mo
   {
     id: 'status',
     name: 'Status Page',
-    url: 'https://bookchaowalit-status-frontend.vercel.app',
+    url: 'https://status.bookchaowalit.com',
     description: 'Service status and uptime monitoring',
     longDescription: `A status page for monitoring all services and APIs. Features uptime metrics and incident history.
 
@@ -1051,7 +1051,7 @@ The blog features a unique ASCII/terminal-inspired design with ASCII headers, mo
   {
     id: 'changelog',
     name: 'Changelog',
-    url: 'https://bookchaowalit-changelog-frontend.vercel.app',
+    url: 'https://changelog.bookchaowalit.com',
     description: 'Project updates and changelog',
     longDescription: `A changelog tracking updates across all projects. Features filtering by project and type.
 
